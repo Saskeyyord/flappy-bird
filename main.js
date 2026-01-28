@@ -416,6 +416,7 @@ class Game {
         // 键盘 (空格)
         window.addEventListener('keydown', (e) => {
             if (e.code === 'Space') {
+                e.preventDefault(); // 关键修复：阻止默认行为（防止触发按钮点击或滚动）
                 this.handleInput();
             }
             if (e.code === 'KeyP') {
@@ -425,13 +426,17 @@ class Game {
 
         // UI 按钮绑定
         document.getElementById('restart-btn').addEventListener('click', () => this.restart());
-        document.getElementById('pause-btn').addEventListener('click', (e) => {
+        
+        const pauseBtn = document.getElementById('pause-btn');
+        pauseBtn.addEventListener('click', (e) => {
             e.stopPropagation(); // 防止冒泡触发跳跃
+            pauseBtn.blur();     // 关键修复：点击后移除焦点，防止后续空格键误触
             this.togglePause();
         });
         
         // 暂停界面点击继续
-        this.pauseScreen.addEventListener('click', () => this.togglePause()); // 点击遮罩继续
+        // 移除单独的 click 监听，由全局 input 统一处理，防止冲突
+        // this.pauseScreen.addEventListener('click', () => this.togglePause()); 
     }
 
     handleInput() {
@@ -444,6 +449,10 @@ class Game {
                 break;
             case 'Playing':
                 this.bird.flap();
+                break;
+            case 'Paused':
+                // 在暂停状态下，点击屏幕任意位置恢复
+                this.togglePause();
                 break;
             case 'GameOver':
                 // 可以在这里加点击屏幕重开，但目前有专用按钮
