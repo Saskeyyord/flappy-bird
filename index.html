@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <script>
+        window.onerror = function(msg, url, line) {
+            alert("游戏出错啦：\n" + msg + "\n行号：" + line);
+            return false;
+        };
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Flappy Bird 课程设计版</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        <div id="ui-layer">
+            <!-- 游戏开始前的覆盖层 -->
+            <div id="start-screen" class="screen active">
+                <h1>Flappy Bird</h1>
+                <p>点击屏幕 或 按空格键 开始</p>
+                <p class="hint">PC: 空格跳跃 | 手机: 点击跳跃</p>
+            </div>
+            
+            <!-- 游戏结束后的覆盖层 -->
+            <div id="game-over-screen" class="screen">
+                <h1>Game Over</h1>
+                <div class="score-card">
+                    <p>本次得分: <span id="final-score">0</span></p>
+                    <p>历史最高: <span id="best-score">0</span></p>
+                </div>
+                <button id="restart-btn">再试一次</button>
+            </div>
+
+            <!-- 游戏中的 UI -->
+            <div id="hud-screen">
+                <div id="score-display">0</div>
+                <button id="pause-btn">||</button>
+            </div>
+            
+            <!-- 暂停界面 -->
+            <div id="pause-screen" class="screen">
+                <h2>已暂停</h2>
+                <p>点击继续</p>
+            </div>
+        </div>
+    </div>
+    <script src="main.js?v=11"></script>
+</body>
+</html>
